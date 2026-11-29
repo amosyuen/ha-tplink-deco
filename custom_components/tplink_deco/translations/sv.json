@@ -154,6 +154,12 @@
       },
       "topology": {
         "name": "Topologi"
+      },
+      "serial_number_hex": {
+        "name": "Certifikatets serienummer"
+      },
+      "x509_sha256_fingerprint": {
+        "name": "Certifikatets SHA-256-fingeravtryck"
       }
     },
     "binary_sensor": {

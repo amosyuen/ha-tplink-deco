@@ -154,6 +154,12 @@
       },
       "topology": {
         "name": "Topológia"
+      },
+      "serial_number_hex": {
+        "name": "Sériové číslo certifikátu"
+      },
+      "x509_sha256_fingerprint": {
+        "name": "Odtlačok SHA-256 certifikátu"
       }
     },
     "binary_sensor": {
