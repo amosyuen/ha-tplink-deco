@@ -261,9 +261,7 @@ async def test_certificate_handshakes_are_concurrency_limited() -> None:
     """Bound simultaneous node TLS connections to the configured limit."""
     coordinator = _coordinator()
     decos = [TpLinkDeco(MASTER_MAC), TpLinkDeco(SATELLITE_MAC)]
-    decos.extend(
-        TpLinkDeco(f"02:00:00:00:86:{index:02x}") for index in range(3, 10)
-    )
+    decos.extend(TpLinkDeco(f"02:00:00:00:86:{index:02x}") for index in range(3, 10))
     for index, deco in enumerate(decos, start=10):
         deco.ip_address = f"192.0.2.{index}"
         deco.online = True
@@ -324,9 +322,7 @@ async def test_certificate_sensors_are_discovered_per_node() -> None:
         ),
         patch(
             "custom_components.tplink_deco.sensor.entity_registry.async_get",
-            return_value=MagicMock(
-                async_get_entity_id=MagicMock(return_value=None)
-            ),
+            return_value=MagicMock(async_get_entity_id=MagicMock(return_value=None)),
         ),
     ):
         await async_setup_entry(
@@ -362,14 +358,12 @@ async def test_certificate_sensors_are_discovered_per_node() -> None:
     }
     assert by_id[f"{MASTER_MAC}_serial_number_hex"].native_value == "1234"
     assert by_id[f"{SATELLITE_MAC}_serial_number_hex"].native_value == "abcd"
-    assert (
-        by_id[f"{MASTER_MAC}_serial_number_hex"].device_info["identifiers"]
-        == {(DOMAIN, MASTER_MAC)}
-    )
-    assert (
-        by_id[f"{SATELLITE_MAC}_serial_number_hex"].device_info["identifiers"]
-        == {(DOMAIN, SATELLITE_MAC)}
-    )
+    assert by_id[f"{MASTER_MAC}_serial_number_hex"].device_info["identifiers"] == {
+        (DOMAIN, MASTER_MAC)
+    }
+    assert by_id[f"{SATELLITE_MAC}_serial_number_hex"].device_info["identifiers"] == {
+        (DOMAIN, SATELLITE_MAC)
+    }
     assert all(
         entity.entity_description.entity_registry_enabled_default is False
         for entity in entities

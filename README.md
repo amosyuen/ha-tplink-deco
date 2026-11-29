@@ -48,16 +48,16 @@ node. **Device Type** is a separate read-only `sensor` entity, not the
 
 The additional read-only diagnostics retain `<deco_mac>_<key>` unique IDs:
 
-| Diagnostics                                 | Original keys                                     |
-| ------------------------------------------- | ------------------------------------------------- |
-| Group / Internet status                     | `group_status`, `inet`                            |
-| Internet error message                      | `inet_error_msg`                                  |
-| Firmware nickname / role                    | `nickname`, `role`                                |
-| Master / satellite / standalone master      | `master`, `slave`, `standalone`                   |
-| Signal summary / 2.4 GHz / 5 GHz            | `signal_level`, `signal_level24`, `signal_level5` |
-| Interface / upstream MAC / client mesh      | `interface`, `previous`, `client_mesh`            |
-| Station BSSID, 2.4 GHz / 5 GHz              | `bssid_sta_2g`, `bssid_sta_5g`                    |
-| Gateway configuration capability / topology | `set_gateway_support`, `topology`                 |
+| Diagnostics                                  | Original keys                                     |
+| -------------------------------------------- | ------------------------------------------------- |
+| Group / Internet status                      | `group_status`, `inet`                            |
+| Internet error message                       | `inet_error_msg`                                  |
+| Firmware nickname / role                     | `nickname`, `role`                                |
+| Master / satellite / standalone master       | `master`, `slave`, `standalone`                   |
+| Signal summary / 2.4 GHz / 5 GHz             | `signal_level`, `signal_level24`, `signal_level5` |
+| Interface / upstream MAC / client mesh       | `interface`, `previous`, `client_mesh`            |
+| Station BSSID, 2.4 GHz / 5 GHz               | `bssid_sta_2g`, `bssid_sta_5g`                    |
+| Gateway configuration capability / topology  | `set_gateway_support`, `topology`                 |
 | TLS certificate serial / SHA-256 fingerprint | `serial_number_hex`, `x509_sha256_fingerprint`    |
 
 **Standalone Master**, **Master Deco**, **Slave Deco** and **Set gateway support**

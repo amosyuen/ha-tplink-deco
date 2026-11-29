@@ -193,9 +193,7 @@ class TplinkDecoApi:
             context = ssl.get_default_no_verify_context()
             self._ssl_context = context
 
-    async def async_get_certificate_metadata(
-        self, host: str
-    ) -> tuple[str, str] | None:
+    async def async_get_certificate_metadata(self, host: str) -> tuple[str, str] | None:
         """Read a node's TLS peer certificate without sending an HTTP request."""
         if (
             not isinstance(host, str)
