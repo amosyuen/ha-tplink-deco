@@ -240,7 +240,8 @@ class TplinkDecoApi:
             if writer is not None:
                 writer.close()
                 try:
-                    await writer.wait_closed()
+                    async with asyncio.timeout(self._timeout_seconds):
+                        await writer.wait_closed()
                 except OSError:
                     pass
 

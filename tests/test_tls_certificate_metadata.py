@@ -152,6 +152,26 @@ async def test_certificate_handshake_failure_is_optional(failure: Exception) -> 
 
 
 @pytest.mark.asyncio
+async def test_certificate_handshake_timeout_is_bounded() -> None:
+    """Stop a TLS connection attempt when the configured timeout expires."""
+    api, session = _api()
+    api._timeout_seconds = 0.01
+
+    async def never_connect(**kwargs: object) -> tuple[object, object]:
+        """Wait indefinitely until the API's timeout cancels the connection."""
+        await asyncio.Future()
+
+    with patch(
+        "custom_components.tplink_deco.api.asyncio.open_connection",
+        new_callable=AsyncMock,
+    ) as open_connection:
+        open_connection.side_effect = never_connect
+        assert await api.async_get_certificate_metadata(SATELLITE_IP) is None
+
+    session.post.assert_not_awaited()
+
+
+@pytest.mark.asyncio
 async def test_malformed_certificate_is_unavailable_and_closes_tls_stream() -> None:
     """Reject malformed DER data and always close the completed TLS stream."""
     api, _ = _api()

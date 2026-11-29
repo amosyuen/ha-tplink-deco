@@ -37,7 +37,7 @@ In Home Assistant, open **Settings → Devices & services → TP-Link Deco →
 Devices**, select a Deco, show disabled entities, and enable the
 diagnostics you want.
 
-Per-Deco diagnostics are created only when the firmware has supplied a
+Per-Deco firmware diagnostics are created only when the firmware has supplied a
 nonempty value for that field, even if that first happens on a later refresh.
 Unsupported fields are not exposed as placeholder sensors. Network-wide
 throughput totals require a known master Deco, while the per-Deco
