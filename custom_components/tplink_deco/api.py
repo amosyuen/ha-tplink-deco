@@ -234,7 +234,7 @@ class TplinkDecoApi:
                     format(parsed_certificate.serial_number, "x"),
                     parsed_certificate.fingerprint(hashes.SHA256()).hex(),
                 )
-        except (OSError, TimeoutError, ValueError):
+        except (OSError, ValueError):
             return None
         finally:
             if writer is not None:

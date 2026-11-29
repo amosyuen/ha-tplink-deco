@@ -157,7 +157,7 @@ async def test_certificate_handshake_timeout_is_bounded() -> None:
     api, session = _api()
     api._timeout_seconds = 0.01
 
-    async def never_connect(**kwargs: object) -> tuple[object, object]:
+    async def never_connect(**_kwargs: object) -> None:
         """Wait indefinitely until the API's timeout cancels the connection."""
         await asyncio.Future()
 

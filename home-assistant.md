@@ -147,8 +147,8 @@ Their physical-firmware validation remains a separate limitation.
   Tracker, binary-sensor and per-node sensor platforms avoid adding the
   same known MAC twice. Per-Deco throughput sensors register once per node.
   **Firmware diagnostic sensors are disabled by default** and register
-  individually when their optional firmware value first becomes available, including after
-  a later coordinator refresh. An initially absent value does not permanently
+  individually when their optional firmware value first becomes available,
+  including after a later coordinator refresh. An initially absent value does not permanently
   prevent discovery; repeated updates do not duplicate entities. Registered
   diagnostics keep their MAC-based unique IDs and can later report
   `None` without being removed. Firmware fields that never appear do not
