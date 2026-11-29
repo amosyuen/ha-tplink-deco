@@ -154,6 +154,12 @@
       },
       "topology": {
         "name": "Topology"
+      },
+      "serial_number_hex": {
+        "name": "Certificate serial number"
+      },
+      "x509_sha256_fingerprint": {
+        "name": "Certificate SHA-256 fingerprint"
       }
     },
     "binary_sensor": {

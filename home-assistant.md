@@ -152,7 +152,19 @@ Their physical-firmware validation remains a separate limitation.
   prevent discovery; repeated updates do not duplicate entities. Registered
   diagnostics keep their MAC-based unique IDs and can later report
   `None` without being removed. Firmware fields that never appear do not
-  create placeholder entities. Master-dependent **network-total** sensors
+  create placeholder entities.
+  **TLS certificate diagnostics** use a separate, bounded TLS handshake to
+  each online Deco's validated inventory IP on the configured HTTPS port.
+  The handshake sends no HTTP request and no router credentials, cookies or
+  LuCI session data. It follows the configured SSL-verification policy and
+  uses the integration timeout; at most four node handshakes run concurrently.
+  The serial number and SHA-256 fingerprint are stored separately from
+  firmware diagnostics, so inventory refreshes cannot overwrite them. A
+  missing IP, HTTP transport, failed handshake or invalid certificate clears
+  only that node's values without failing the normal mesh refresh. Both
+  sensors use the existing MAC-based diagnostic identity and are disabled
+  by default.
+  Master-dependent **network-total** sensors
   use the coordinator's normal **post-update listener** and register once per
   entry only when a known master has at least one known satellite. Retained
   offline satellites still count as mesh members. A standalone master keeps

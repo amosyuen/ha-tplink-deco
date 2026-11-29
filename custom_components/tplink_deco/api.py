@@ -7,6 +7,7 @@ import logging
 import math
 import re
 import secrets
+import ssl as stdlib_ssl
 from typing import Any
 from urllib.parse import quote_plus
 from urllib.parse import urljoin
@@ -16,8 +17,10 @@ from Crypto.Cipher import PKCS1_v1_5
 from Crypto.PublicKey import RSA
 import aiohttp
 from aiohttp.hdrs import CONTENT_TYPE
+from cryptography import x509
 from aiohttp.hdrs import SET_COOKIE
 import async_timeout
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher
 from cryptography.hazmat.primitives.ciphers import algorithms
@@ -160,6 +163,7 @@ class TplinkDecoApi:
         if not use_https and urlsplit(host).scheme != "http":
             raise ValueError("HTTP-only Deco connections require an HTTP host URL")
         self._use_https = use_https
+        self._verify_ssl = verify_ssl
         self._host = host
         self._username = username
         self._password = password
@@ -188,6 +192,57 @@ class TplinkDecoApi:
         else:
             context = ssl.get_default_no_verify_context()
             self._ssl_context = context
+
+    async def async_get_certificate_metadata(
+        self, host: str
+    ) -> tuple[str, str] | None:
+        """Read a node's TLS peer certificate without sending an HTTP request."""
+        if (
+            not isinstance(host, str)
+            or not host
+            or not self._use_https
+            or urlsplit(self._host).scheme != "https"
+        ):
+            return None
+
+        writer: asyncio.StreamWriter | None = None
+        try:
+            port = urlsplit(self._host).port or 443
+            ssl_context = (
+                stdlib_ssl.create_default_context()
+                if self._verify_ssl
+                else ssl.get_default_no_verify_context()
+            )
+            async with asyncio.timeout(self._timeout_seconds):
+                _, writer = await asyncio.open_connection(
+                    host=host,
+                    port=port,
+                    ssl=ssl_context,
+                    server_hostname=host,
+                )
+                ssl_object = writer.get_extra_info("ssl_object")
+                certificate = (
+                    ssl_object.getpeercert(binary_form=True)
+                    if ssl_object is not None
+                    else None
+                )
+                if not isinstance(certificate, bytes) or not certificate:
+                    return None
+
+                parsed_certificate = x509.load_der_x509_certificate(certificate)
+                return (
+                    format(parsed_certificate.serial_number, "x"),
+                    parsed_certificate.fingerprint(hashes.SHA256()).hex(),
+                )
+        except (OSError, TimeoutError, ValueError):
+            return None
+        finally:
+            if writer is not None:
+                writer.close()
+                try:
+                    await writer.wait_closed()
+                except OSError:
+                    pass
 
     # Return list of deco devices
     async def async_list_devices(self) -> dict:

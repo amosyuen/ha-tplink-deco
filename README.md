@@ -26,6 +26,7 @@ This integration provides local polling control and diagnostics for TP-Link Deco
 - CPU usage (raw + smoothed)
 - Memory usage (raw + smoothed)
 - Backhaul and network diagnostics
+- Per-Deco TLS certificate serial number and SHA-256 fingerprint
 - **Device Type** from the Deco firmware when reported, with the original
   `extra` branch unique ID `<deco_mac>_device_type`
 - Optional mesh status, firmware nickname, role, signal, upstream station and
@@ -57,6 +58,7 @@ The additional read-only diagnostics retain `<deco_mac>_<key>` unique IDs:
 | Interface / upstream MAC / client mesh      | `interface`, `previous`, `client_mesh`            |
 | Station BSSID, 2.4 GHz / 5 GHz              | `bssid_sta_2g`, `bssid_sta_5g`                    |
 | Gateway configuration capability / topology | `set_gateway_support`, `topology`                 |
+| TLS certificate serial / SHA-256 fingerprint | `serial_number_hex`, `x509_sha256_fingerprint`    |
 
 **Standalone Master**, **Master Deco**, **Slave Deco** and **Set gateway support**
 are disabled-by-default `binary_sensor` diagnostics, with the original
@@ -70,6 +72,15 @@ Existing `sensor.*` registry entities for these four keys remain functional
 as legacy sensors so existing automations and custom names are preserved.
 Fresh installations do not register their old sensor-domain equivalents.
 The entity ID necessarily changes domain when switching to the binary sensor.
+
+The TLS certificate diagnostics perform a separate TLS handshake to each
+online Deco's IP address on the configured HTTPS port. They read the peer
+certificate without sending an HTTP request or authentication data. The
+serial number is shown in lowercase hexadecimal; the SHA-256 fingerprint is
+shown as lowercase hexadecimal without separators. The configured SSL
+verification policy applies. HTTP-only nodes and nodes whose handshake or
+certificate validation fails keep these values unavailable. Both sensors are
+disabled by default.
 
 The read-only **Backhaul type** diagnostic shows every band reported in the
 router's `connection_type` list. For example, both `band2_4` and `band5` are

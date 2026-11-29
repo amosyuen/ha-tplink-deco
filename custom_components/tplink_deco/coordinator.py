@@ -43,6 +43,7 @@ _LOGGER: logging.Logger = logging.getLogger(__name__)
 CLIENT_BACKOFF_INITIAL_SECONDS = 30
 CLIENT_BACKOFF_MAX_SECONDS = 300
 MAX_CONCURRENT_CLIENT_REQUESTS = 2
+MAX_CONCURRENT_CERTIFICATE_CONNECTIONS = 4
 
 
 @dataclass
@@ -164,6 +165,8 @@ class TpLinkDeco:
         self.device_model = None
         self.device_type: str | None = None
         self.diagnostic_values: dict[str, DiagnosticValue] = {}
+        self.serial_number_hex: str | None = None
+        self.x509_sha256_fingerprint: str | None = None
 
         self.name = None
         self.ip_address = None
@@ -356,6 +359,8 @@ class TplinkDecoUpdateCoordinator(DataUpdateCoordinator):
             self._last_device_list_update = monotonic()
             self._force_device_list_refresh = False
 
+        await self._async_update_certificate_metadata()
+
         try:
             performance_data = await async_call_and_propagate_config_error(
                 self.api.async_get_performance
@@ -416,6 +421,47 @@ class TplinkDecoUpdateCoordinator(DataUpdateCoordinator):
             monotonic() - self._last_device_list_update
             >= self.device_list_interval_seconds
         )
+
+    async def _async_update_certificate_metadata(self) -> None:
+        """Refresh TLS metadata independently for each known Deco node."""
+        semaphore = asyncio.Semaphore(MAX_CONCURRENT_CERTIFICATE_CONNECTIONS)
+        await asyncio.gather(
+            *(
+                self._async_update_deco_certificate(deco, semaphore)
+                for deco in self.data.decos.values()
+            )
+        )
+
+    async def _async_update_deco_certificate(
+        self, deco: TpLinkDeco, semaphore: asyncio.Semaphore
+    ) -> None:
+        """Store only the certificate metadata returned by this Deco's endpoint."""
+        if not deco.online or not isinstance(deco.ip_address, str):
+            deco.serial_number_hex = None
+            deco.x509_sha256_fingerprint = None
+            return
+
+        async with semaphore:
+            try:
+                metadata = await self.api.async_get_certificate_metadata(
+                    deco.ip_address
+                )
+            except Exception as error:
+                _LOGGER.debug(
+                    "Deco TLS certificate metadata unavailable (%s)",
+                    type(error).__name__,
+                )
+                metadata = None
+
+        if (
+            isinstance(metadata, tuple)
+            and len(metadata) == 2
+            and all(isinstance(value, str) and value for value in metadata)
+        ):
+            deco.serial_number_hex, deco.x509_sha256_fingerprint = metadata
+        else:
+            deco.serial_number_hex = None
+            deco.x509_sha256_fingerprint = None
 
     def _process_device_list(self, new_decos: list[dict[str, Any]]) -> None:
         """Validate the complete inventory before modifying cached nodes."""
