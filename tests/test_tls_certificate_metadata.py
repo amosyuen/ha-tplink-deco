@@ -280,6 +280,7 @@ async def test_certificate_sensors_are_discovered_per_node() -> None:
     coordinator.data = TpLinkDecoData(
         master, {MASTER_MAC: master, SATELLITE_MAC: satellite}
     )
+    coordinator.config_entry = None
     coordinator.async_add_listener = MagicMock(return_value=MagicMock())
     clients = MagicMock()
     clients.data = {}
