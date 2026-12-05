@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "使用管理网页的登录凭据。设置方法请参阅文档。",
+        "data": {
+          "host": "主机",
+          "username": "用户名",
+          "password": "密码",
+          "scan_interval": "更新间隔（秒）",
+          "device_list_interval": "Deco 状态更新间隔（秒，设为 0 可停用启动后的自动更新）",
+          "consider_home": "设备消失后，等待多少秒才将其设备追踪器标记为离家",
+          "timeout_seconds": "超时时间（秒）",
+          "timeout_error_retries": "超时重试次数",
+          "verify_ssl": "验证 SSL 证书的有效性",
+          "link_client_devices": "按 MAC 地址将客户端追踪器关联到设备",
+          "expose_wifi_ssids": "在 Wi-Fi 状态传感器中显示网络名称",
+          "client_prefix": "客户端名称前缀",
+          "client_postfix": "客户端名称后缀",
+          "deco_prefix": "Deco 名称前缀",
+          "deco_postfix": "Deco 名称后缀",
+          "syslog_enabled": "将 Deco 系统日志转发到 syslog 服务器",
+          "syslog_host": "syslog 服务器主机",
+          "syslog_port": "syslog 服务器端口",
+          "syslog_protocol": "syslog 协议",
+          "syslog_log_level": "要转发的最低系统日志级别",
+          "syslog_interval": "syslog 转发间隔（秒）"
+        }
+      },
+      "reauth_confirm": {
+        "description": "登录凭据有问题。可能是因为已在另一台设备上登录。请参阅文档中的登录要求。",
+        "data": {
+          "username": "用户名",
+          "password": "密码"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "重新认证成功"
+    },
+    "error": {
+      "invalid_auth": "登录凭据无效",
+      "invalid_host": "无法连接到主机。",
+      "timeout_connect": "建立连接超时",
+      "unknown": "发生意外错误",
+      "syslog_host_required": "请输入 syslog 服务器主机以启用转发。",
+      "invalid_device_list_interval": "输入 0 可停用 Deco 状态自动更新，也可以输入至少 10 秒的更新间隔。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "使用管理网页的登录凭据。设置方法请参阅文档。",
+        "data": {
+          "host": "主机",
+          "username": "用户名",
+          "password": "密码",
+          "scan_interval": "更新间隔（秒）",
+          "device_list_interval": "Deco 状态更新间隔（秒，设为 0 可停用启动后的自动更新）",
+          "consider_home": "设备消失后，等待多少秒才将其设备追踪器标记为离家",
+          "timeout_seconds": "超时时间（秒）",
+          "timeout_error_retries": "超时重试次数",
+          "verify_ssl": "验证 SSL 证书的有效性",
+          "link_client_devices": "按 MAC 地址将客户端追踪器关联到设备",
+          "expose_wifi_ssids": "在 Wi-Fi 状态传感器中显示网络名称",
+          "client_prefix": "客户端名称前缀",
+          "client_postfix": "客户端名称后缀",
+          "deco_prefix": "Deco 名称前缀",
+          "deco_postfix": "Deco 名称后缀",
+          "syslog_enabled": "将 Deco 系统日志转发到 syslog 服务器",
+          "syslog_host": "syslog 服务器主机",
+          "syslog_port": "syslog 服务器端口",
+          "syslog_protocol": "syslog 协议",
+          "syslog_log_level": "要转发的最低系统日志级别",
+          "syslog_interval": "syslog 转发间隔（秒）"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "重新认证成功"
+    },
+    "error": {
+      "invalid_auth": "登录凭据无效",
+      "invalid_host": "无法连接到主机。",
+      "timeout_connect": "建立连接超时",
+      "unknown": "发生意外错误",
+      "syslog_host_required": "请输入 syslog 服务器主机以启用转发。",
+      "invalid_device_list_interval": "输入 0 可停用 Deco 状态自动更新，也可以输入至少 10 秒的更新间隔。"
+    }
+  }
+}
