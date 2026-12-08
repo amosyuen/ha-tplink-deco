@@ -34,6 +34,14 @@ from .mobile import TplinkDecoMobileDataUpdateCoordinator
 _LOGGER: logging.Logger = logging.getLogger(__name__)
 
 
+def backhaul_type(connection_type: Any) -> Any:
+    """Backhaul type for the sensor: every band the firmware reports, in order."""
+    if isinstance(connection_type, list):
+        bands = [band for band in connection_type if isinstance(band, str) and band]
+        return ", ".join(bands) if bands else None
+    return connection_type
+
+
 @dataclass(frozen=True, kw_only=True)
 class TplinkDecoDiagnosticSensorDescription(SensorEntityDescription):
     """Description of a TP-Link Deco diagnostic sensor."""
@@ -76,11 +84,7 @@ DIAGNOSTIC_SENSOR_DESCRIPTIONS: tuple[TplinkDecoDiagnosticSensorDescription, ...
         name="Backhaul type",
         entity_category=EntityCategory.DIAGNOSTIC,
         entity_registry_enabled_default=False,
-        value_fn=lambda deco: (
-            deco.connection_type[0]
-            if isinstance(deco.connection_type, list) and deco.connection_type
-            else deco.connection_type
-        ),
+        value_fn=lambda deco: backhaul_type(deco.connection_type),
     ),
     TplinkDecoDiagnosticSensorDescription(
         key="backhaul_speed",
