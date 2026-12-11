@@ -23,7 +23,9 @@ from .const import ATTR_BSSID_BAND2_4
 from .const import ATTR_BSSID_BAND5
 from .const import ATTR_CONNECTION_TYPE
 from .const import ATTR_DECO_DEVICE
+from .const import ATTR_DECO_LISTED_BY
 from .const import ATTR_DECO_MAC
+from .const import ATTR_DECO_SOURCE
 from .const import ATTR_DEVICE_MODEL
 from .const import ATTR_DEVICE_TYPE
 from .const import ATTR_DOWN_KILOBYTES_PER_S
@@ -430,7 +432,8 @@ class TplinkDecoClientDeviceTracker(CoordinatorEntity, RestoreEntity, ScannerEnt
     @property
     def extra_state_attributes(self) -> dict[str:Any]:
         """Return extra state attributes."""
-        deco = self._coordinator_decos.data.decos.get(self._attr_deco_mac)
+        decos = self._coordinator_decos.data.decos
+        deco = decos.get(self._attr_deco_mac)
         attributes = {
             ATTR_CONNECTION_TYPE: self._attr_connection_type,
             ATTR_DEVICE_TYPE: DEVICE_TYPE_CLIENT,
@@ -439,6 +442,11 @@ class TplinkDecoClientDeviceTracker(CoordinatorEntity, RestoreEntity, ScannerEnt
             ATTR_UP_KILOBYTES_PER_S: self._client.up_kilobytes_per_s,
             ATTR_DECO_DEVICE: None if deco is None else deco.name,
             ATTR_DECO_MAC: self._attr_deco_mac,
+            ATTR_DECO_SOURCE: self._client.deco_source,
+            ATTR_DECO_LISTED_BY: [
+                getattr(decos.get(mac), "name", None) or mac
+                for mac in self._client.listed_by
+            ],
             ATTR_UI_DEVICE_NAME: self._attr_name,
         }
         if not self._link_client_devices:
