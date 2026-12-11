@@ -21,6 +21,8 @@ from homeassistant.util import dt as dt_util
 
 from .api import TplinkDecoApi
 from .api import normalize_name
+from .client_nodes import LAST_KNOWN
+from .client_nodes import assign as assign_client_nodes
 from .const import DOMAIN
 from .const import SIGNAL_CLIENT_ADDED
 from .const import SIGNAL_DECO_ADDED
@@ -183,6 +185,9 @@ class TpLinkDecoClient:
         self.down_kilobytes_per_s = 0
         self.up_kilobytes_per_s = 0
         self.deco_mac = None
+        # How deco_mac was read, and every Deco whose list held the client (client_nodes.py).
+        self.deco_source = LAST_KNOWN
+        self.listed_by = []
         self.last_activity = None
 
     def update(
@@ -585,6 +590,7 @@ class TplinkDecoClientUpdateCoordinator(DataUpdateCoordinator):
         utc_point_in_time = dt_util.utcnow()
 
         failed_deco_macs = set()
+        per_node_read = False
         should_try_per_node = (
             not self._use_global_client_query
             or monotonic() >= self._next_per_node_probe
@@ -602,6 +608,7 @@ class TplinkDecoClientUpdateCoordinator(DataUpdateCoordinator):
                         "Per-node client_list recovered; leaving global fallback"
                     )
                 self._use_global_client_query = False
+                per_node_read = True
             else:
                 self._use_global_client_query = True
                 self._next_per_node_probe = (
@@ -636,24 +643,36 @@ class TplinkDecoClientUpdateCoordinator(DataUpdateCoordinator):
         self._reset_client_backoff()
 
         if len(deco_client_responses) > 0:
-            for deco_mac, deco_clients in deco_client_responses:
-                for deco_client in deco_clients:
-                    client_mac = deco_client["mac"]
-                    client = old_clients.get(client_mac)
-                    if client is None:
-                        client_added = True
-                        client = TpLinkDecoClient(client_mac)
-                        _LOGGER.debug(
-                            "_async_update_data: Found new client mac=%s", client.mac
-                        )
-                    client.update(deco_client, deco_mac, utc_point_in_time)
-                    clients[client_mac] = client
+            assigned = assign_client_nodes(
+                deco_client_responses,
+                per_node_read,
+                {mac: client.deco_mac for mac, client in old_clients.items()},
+            )
+            for client_mac, (
+                deco_mac,
+                source,
+                listed_by,
+                deco_client,
+            ) in assigned.items():
+                client = old_clients.get(client_mac)
+                if client is None:
+                    client_added = True
+                    client = TpLinkDecoClient(client_mac)
+                    _LOGGER.debug(
+                        "_async_update_data: Found new client mac=%s", client.mac
+                    )
+                client.update(deco_client, deco_mac, utc_point_in_time)
+                client.deco_source = source
+                client.listed_by = listed_by
+                clients[client_mac] = client
 
         # Copy over clients no longer online
         for client in old_clients.values():
             mac = client.mac
             if mac not in clients:
                 clients[mac] = client
+                client.deco_source = LAST_KNOWN
+                client.listed_by = []
                 if client.deco_mac in failed_deco_macs:
                     continue
                 if client.last_activity is None:
