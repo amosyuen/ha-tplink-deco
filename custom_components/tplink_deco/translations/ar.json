@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "استخدم بيانات الدخول الخاصة ببوابة الإدارة على الويب. راجع التوثيق لتفاصيل الإعداد.",
+        "data": {
+          "host": "المضيف",
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور",
+          "scan_interval": "عدد الثواني بين التحديثات",
+          "device_list_interval": "عدد الثواني بين تحديثات حالة Deco (القيمة 0 توقف التحديثات التلقائية بعد بدء التشغيل)",
+          "consider_home": "عدد الثواني التي يُنتظر قبل اعتبار متتبع الجهاز خارج المنزل بعد توقف رؤيته.",
+          "timeout_seconds": "مهلة الانتظار بالثواني",
+          "timeout_error_retries": "عدد مرات إعادة المحاولة عند انتهاء المهلة",
+          "verify_ssl": "التحقق من صلاحية شهادة SSL",
+          "link_client_devices": "ربط متتبعات العملاء بالأجهزة حسب عنوان MAC",
+          "expose_wifi_ssids": "إظهار أسماء شبكات WiFi في مستشعرات حالة WiFi",
+          "client_prefix": "بادئة اسم العميل",
+          "client_postfix": "لاحقة اسم العميل",
+          "deco_prefix": "بادئة اسم Deco",
+          "deco_postfix": "لاحقة اسم Deco",
+          "syslog_enabled": "إعادة توجيه سجل نظام Deco إلى خادم syslog",
+          "syslog_host": "مضيف خادم syslog",
+          "syslog_port": "منفذ خادم syslog",
+          "syslog_protocol": "بروتوكول syslog",
+          "syslog_log_level": "أدنى مستوى لسجل النظام يُعاد توجيهه",
+          "syslog_interval": "الفاصل الزمني لإعادة توجيه syslog بالثواني"
+        }
+      },
+      "reauth_confirm": {
+        "description": "توجد مشكلة في بيانات تسجيل الدخول. قد يكون السبب تسجيل الدخول من جهاز آخر. راجع التوثيق لمتطلبات تسجيل الدخول.",
+        "data": {
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "تمت إعادة المصادقة بنجاح"
+    },
+    "error": {
+      "invalid_auth": "مصادقة غير صالحة",
+      "invalid_host": "تعذر الاتصال بالمضيف.",
+      "timeout_connect": "انتهت مهلة إنشاء الاتصال",
+      "unknown": "خطأ غير متوقع",
+      "syslog_host_required": "أدخل مضيف خادم syslog لتفعيل إعادة التوجيه.",
+      "invalid_device_list_interval": "أدخل 0 لإيقاف التحديثات التلقائية لحالة Deco، أو فاصلًا زمنيًا لا يقل عن 10 ثوانٍ."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "استخدم بيانات الدخول الخاصة ببوابة الإدارة على الويب. راجع التوثيق لتفاصيل الإعداد.",
+        "data": {
+          "host": "المضيف",
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور",
+          "scan_interval": "عدد الثواني بين التحديثات",
+          "device_list_interval": "عدد الثواني بين تحديثات حالة Deco (القيمة 0 توقف التحديثات التلقائية بعد بدء التشغيل)",
+          "consider_home": "عدد الثواني التي يُنتظر قبل اعتبار متتبع الجهاز خارج المنزل بعد توقف رؤيته.",
+          "timeout_seconds": "مهلة الانتظار بالثواني",
+          "timeout_error_retries": "عدد مرات إعادة المحاولة عند انتهاء المهلة",
+          "verify_ssl": "التحقق من صلاحية شهادة SSL",
+          "link_client_devices": "ربط متتبعات العملاء بالأجهزة حسب عنوان MAC",
+          "expose_wifi_ssids": "إظهار أسماء شبكات WiFi في مستشعرات حالة WiFi",
+          "client_prefix": "بادئة اسم العميل",
+          "client_postfix": "لاحقة اسم العميل",
+          "deco_prefix": "بادئة اسم Deco",
+          "deco_postfix": "لاحقة اسم Deco",
+          "syslog_enabled": "إعادة توجيه سجل نظام Deco إلى خادم syslog",
+          "syslog_host": "مضيف خادم syslog",
+          "syslog_port": "منفذ خادم syslog",
+          "syslog_protocol": "بروتوكول syslog",
+          "syslog_log_level": "أدنى مستوى لسجل النظام يُعاد توجيهه",
+          "syslog_interval": "الفاصل الزمني لإعادة توجيه syslog بالثواني"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "تمت إعادة المصادقة بنجاح"
+    },
+    "error": {
+      "invalid_auth": "مصادقة غير صالحة",
+      "invalid_host": "تعذر الاتصال بالمضيف.",
+      "timeout_connect": "انتهت مهلة إنشاء الاتصال",
+      "unknown": "خطأ غير متوقع",
+      "syslog_host_required": "أدخل مضيف خادم syslog لتفعيل إعادة التوجيه.",
+      "invalid_device_list_interval": "أدخل 0 لإيقاف التحديثات التلقائية لحالة Deco، أو فاصلًا زمنيًا لا يقل عن 10 ثوانٍ."
+    }
+  }
+}
