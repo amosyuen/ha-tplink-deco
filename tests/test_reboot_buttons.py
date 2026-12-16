@@ -10,6 +10,7 @@ from types import MappingProxyType
 from unittest.mock import AsyncMock
 from unittest.mock import MagicMock
 
+from device_info_helpers import device_identifiers
 from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntries
 from homeassistant.config_entries import ConfigEntry
@@ -154,8 +155,8 @@ async def test_scoped_single_and_mesh_buttons_discover_once_and_recover(
     await mesh.add_discovered()
     mesh_button = mesh.buttons["first_reboot_all"]
     satellite_button = mesh.buttons[f"{SATELLITE}_reboot"]
-    assert mesh_button.device_info["identifiers"] == {(DOMAIN, MASTER)}
-    assert satellite_button.device_info["identifiers"] == {(DOMAIN, SATELLITE)}
+    assert device_identifiers(mesh_button.device_info) == {(DOMAIN, MASTER)}
+    assert device_identifiers(satellite_button.device_info) == {(DOMAIN, SATELLITE)}
     await satellite_button.async_press()
     mesh.api.async_reboot_decos.assert_awaited_with([SATELLITE])
     await mesh_button.async_press()
@@ -190,7 +191,7 @@ async def test_satellite_only_entry_can_reboot_its_own_online_node(
         f"{SATELLITE}_reboot",
     }
     assert button.available
-    assert button.device_info["identifiers"] == {(DOMAIN, SATELLITE)}
+    assert device_identifiers(button.device_info) == {(DOMAIN, SATELLITE)}
 
     await button.async_press()
     mesh.api.async_reboot_decos.assert_awaited_once_with([SATELLITE])
@@ -273,7 +274,7 @@ async def test_reboot_all_follows_master_in_real_registry(ha: HomeAssistant) -> 
         original.name,
         "mesh_reboot_all",
     )
-    assert mesh.buttons["mesh_reboot_all"].device_info["identifiers"] == {
+    assert mesh.device_identifiers(buttons["mesh_reboot_all"].device_info) == {
         (DOMAIN, SATELLITE)
     }
     assert not mesh.queued

@@ -3,6 +3,8 @@
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
+from device_info_helpers import device_info_value
 from homeassistant.helpers.entity import DeviceInfo
 import pytest
 
@@ -111,8 +113,8 @@ def test_device_info_without_nickname() -> None:
 
     device_info = device.create_device_info(deco, None)
 
-    assert device_info["name"] == f"{MAC} Deco"
-    assert device_info["identifiers"] == {("tplink_deco", MAC)}
+    assert device_info_value(device_info, "name") == f"{MAC} Deco"
+    assert device_identifiers(device_info) == {("tplink_deco", MAC)}
 
 
 def test_device_identity_survives_nickname_changes() -> None:
@@ -130,8 +132,8 @@ def test_device_identity_survives_nickname_changes() -> None:
         device_info = device.create_device_info(deco, None)
 
         assert deco.mac == MAC
-        assert device_info["identifiers"] == {("tplink_deco", MAC)}
-        assert device_info["name"] == f"{expected_name} Deco"
+        assert device_identifiers(device_info) == {("tplink_deco", MAC)}
+        assert device_info_value(device_info, "name") == f"{expected_name} Deco"
 
 
 def test_satellite_keeps_master_registry_link_when_name_is_missing() -> None:
@@ -149,11 +151,11 @@ def test_satellite_keeps_master_registry_link_when_name_is_missing() -> None:
     with patch.object(device.device_registry, "async_get", return_value=registry):
         device_info = device.create_device_info(satellite, master, coordinator)
 
-    assert device_info["identifiers"] == {("tplink_deco", "11:22:33:44:55:66")}
+    assert device_identifiers(device_info) == {("tplink_deco", "11:22:33:44:55:66")}
     if "via_device_id" in DeviceInfo.__annotations__:
-        assert device_info["via_device_id"] == "master-registry-id"
+        assert device_info_value(device_info, "via_device_id") == "master-registry-id"
         registry.async_get_or_create.assert_called_once()
     else:
-        assert device_info["via_device"] == ("tplink_deco", MAC)
+        assert device_info_value(device_info, "via_device") == ("tplink_deco", MAC)
         registry.async_get_or_create.assert_not_called()
-    assert device_info["name"] == "11:22:33:44:55:66 Deco"
+    assert device_info_value(device_info, "name") == "11:22:33:44:55:66 Deco"

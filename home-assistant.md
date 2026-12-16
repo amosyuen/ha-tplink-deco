@@ -76,6 +76,8 @@ Their physical-firmware validation remains a separate limitation.
   `DeviceInfo` supports `via_device_id`, link a satellite to the **actual
   registry ID** for the master associated with this entry; on older
   supported Home Assistant versions use `via_device=(DOMAIN, master_mac)`.
+  Modern `DeviceInfo` uses dataclass attribute assignment, not the deprecated
+  mapping interface (issue #88, HA 2026.12 entity-registration failure).
   The master never links to itself. Missing master/context must not invent
   a parent relationship.
 - Keep device identifiers separate from human-readable names. Names, MAC

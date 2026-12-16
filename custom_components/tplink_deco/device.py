@@ -41,6 +41,6 @@ def create_device_info(
             sw_version=master_deco.sw_version,
             hw_version=master_deco.hw_version,
         )
-        device_info["via_device_id"] = master_device.id
+        device_info.via_device_id = master_device.id
 
     return device_info

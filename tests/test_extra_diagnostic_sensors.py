@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
 from homeassistant.config_entries import ConfigEntries
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
@@ -229,7 +230,7 @@ async def test_original_sensor_keys_values_and_read_only_device_association() ->
         assert entity.unique_id == f"{MASTER}_{key}"
         assert entity.entity_description.entity_category == "diagnostic"
         assert entity.entity_description.entity_registry_enabled_default is False
-        assert entity.device_info["identifiers"] == {(DOMAIN, MASTER)}
+        assert device_identifiers(entity.device_info) == {(DOMAIN, MASTER)}
     assert coordinator.data.master_deco.name == "User display name"
     coordinator.api.async_list_devices.assert_not_called()
     coordinator.api.async_get_performance.assert_not_called()
@@ -252,7 +253,7 @@ async def test_standalone_binary_sensor_late_discovery_mesh_and_unknown_states()
     assert binary.translation_key == "standalone"
     assert binary.entity_description.entity_registry_enabled_default is False
     assert binary.entity_description.entity_category == "diagnostic"
-    assert binary.device_info["identifiers"] == {(DOMAIN, MASTER)}
+    assert device_identifiers(binary.device_info) == {(DOMAIN, MASTER)}
     assert binary.available
     assert binary.is_on is True
 
@@ -332,7 +333,7 @@ async def test_master_slave_and_gateway_binary_flags_preserve_tristate_and_ident
             assert entity.available
             assert entity.translation_key == key
             assert entity.unique_id == f"{mac}_{key}"
-            assert entity.device_info["identifiers"] == {(DOMAIN, mac)}
+            assert device_identifiers(entity.device_info) == {(DOMAIN, mac)}
             assert entity.entity_description.entity_registry_enabled_default is False
             assert entity.entity_description.entity_category == "diagnostic"
 
@@ -560,7 +561,7 @@ async def test_master_root_topology_sensor_preserves_peer_and_registry_identity(
     assert master_sensor.native_value == "root"
     assert master_sensor.available
     assert master_sensor.unique_id == f"{MASTER}_topology"
-    assert master_sensor.device_info["identifiers"] == {(DOMAIN, MASTER)}
+    assert device_identifiers(master_sensor.device_info) == {(DOMAIN, MASTER)}
     assert satellite_sensor.native_value == "auto"
     assert satellite_sensor.available
     assert satellite_sensor.unique_id == f"{SATELLITE}_topology"
@@ -673,7 +674,7 @@ async def test_late_fields_offline_nodes_missing_values_and_reload_keep_identity
     notify()
     assert coordinator.data.decos[SATELLITE] is satellite
     assert not binary_flags[f"{SATELLITE}_master"].available
-    assert binary_flags[f"{SATELLITE}_master"].device_info["identifiers"] == {
+    assert device_identifiers(binary_flags[f"{SATELLITE}_master"].device_info) == {
         (DOMAIN, SATELLITE)
     }
 

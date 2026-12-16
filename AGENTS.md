@@ -1011,6 +1011,13 @@ policy for AI-assisted development.
 - Detect support through `DeviceInfo.__annotations__`; on older supported
   Home Assistant versions, including 2025.12, use the `"via_device"` fallback
   without importing the deprecated `ATTR_VIA_DEVICE`.
+- **Issue #88, HA 2026.12 regression:** modern `DeviceInfo` is a dataclass;
+  use attribute access or constructor arguments, never mapping reads, writes,
+  membership tests or conversion to a dict. Mapping access in an entity
+  registration callback can raise `MissingIntegrationFrame` / `RuntimeError`.
+  Keep mapping access confined to genuine legacy dictionaries. Tests must
+  use a strict non-mapping modern double and the installed Home Assistant
+  API, including real satellite binary-sensor registration.
 - Pass the Deco coordinator to every device-info caller (trackers, sensors,
   binary sensors, switch and select). Preserve stable MAC identifiers, entity
   unique IDs, config entries and fork-specific features.
@@ -1418,7 +1425,8 @@ policy for AI-assisted development.
   ```
 
 - The regression CI matrix tests Python 3.13 / Home Assistant 2025.12
-  and Python 3.14 / Home Assistant 2026.11. Keep both versions in mind
+  and Python 3.14 / Home Assistant 2026.11 and 2026.12.2. Preserve all
+  compatibility entries and validate the latest stable Home Assistant release
   when introducing imports or Home Assistant API changes.
 - Keep pytest in `.github/workflows/pytest.yaml` with PR, push, scheduled
   and manual triggers; retain linting, HACS and Hassfest in

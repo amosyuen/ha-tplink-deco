@@ -4,6 +4,7 @@ from collections.abc import Callable
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
 import pytest
 
 from custom_components.tplink_deco.const import COORDINATOR_CLIENTS_KEY
@@ -191,7 +192,7 @@ async def test_network_totals_created_once_when_master_known_at_setup() -> None:
         f"{MASTER_MAC}_total_down",
         f"{MASTER_MAC}_total_up",
     }
-    assert {next(iter(entity.device_info["identifiers"])) for entity in totals} == {
+    assert {next(iter(device_identifiers(entity.device_info))) for entity in totals} == {
         (DOMAIN, MASTER_MAC)
     }
     initial_entities = async_add.call_args_list[0].args[0]

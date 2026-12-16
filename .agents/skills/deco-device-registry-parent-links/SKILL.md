@@ -37,7 +37,11 @@ to actions such as `reboot_deco`. For service input validation, use
    `"via_device_id" in DeviceInfo.__annotations__`) rather than hard-coded
    version comparisons. On older supported versions, retain the
    `"via_device": (DOMAIN, master.mac)` compatibility path. Do not import
-   deprecated `ATTR_VIA_DEVICE` on modern Home Assistant.
+   deprecated `ATTR_VIA_DEVICE` on modern Home Assistant. For dataclasses,
+   assign `device_info.via_device_id` directly; do not use mapping reads,
+   writes, membership or conversions. Issue #88 reproduced a registration
+   `RuntimeError` in HA 2026.12. Use a strict dataclass double and exercise
+   both binary sensors through the real entity platform and device registry.
 6. Thread the Deco coordinator through _all_ device-info users: Deco and
    client trackers, regular/diagnostic/throughput sensors, binary sensors,
    polling select and polling switch. Client-related entities need the
@@ -48,7 +52,7 @@ to actions such as `reboot_deco`. For service input validation, use
 ## Prove compatibility with tests
 
 7. Test both simulated legacy and modern `DeviceInfo` behavior and exercise
-   the _real installed_ `DeviceInfo` on both supported CI matrix versions.
+   the _real installed_ `DeviceInfo` on all supported CI matrix versions.
    Verify master and satellite identity, missing context, name fallbacks,
    per-config-entry registry lookup, actual entity `device_info` output,
    and unchanged unique IDs. Use deterministic fake registry IDs without
@@ -59,7 +63,8 @@ to actions such as `reboot_deco`. For service input validation, use
    a failing nickname/device-identity test just to make a new API pass.
    The full suite must pass: new targeted tests alone are insufficient.
 9. Run the complete regression matrix (Python 3.13 / Home Assistant 2025.12,
-   Python 3.14 / Home Assistant 2026.11) and the pre-commit, HACS and
+   Python 3.14 / Home Assistant 2026.11 and 2026.12.2), the latest stable
+   Home Assistant release, and the pre-commit, HACS and
    Hassfest workflows. When Black/isort rewrites `sensor.py` or tests,
    commit only those formatting changes and rerun CI on the **latest
    PR-head SHA**. Keep CI gates unchanged.

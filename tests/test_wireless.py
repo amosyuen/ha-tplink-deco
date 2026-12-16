@@ -7,6 +7,7 @@ from unittest.mock import MagicMock
 from unittest.mock import patch
 
 import aiohttp
+from device_info_helpers import device_identifiers
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.update_coordinator import UpdateFailed
@@ -227,7 +228,7 @@ async def test_wireless_networks_are_discovered_once_and_linked_to_master() -> N
     assert guest.unique_id == f"{MASTER_MAC}_wifi_guest"
     assert guest.is_on is True
     assert guest.available is True
-    assert guest.device_info["identifiers"] == {(DOMAIN, MASTER_MAC)}
+    assert device_identifiers(guest.device_info) == {(DOMAIN, MASTER_MAC)}
     listener = wireless.async_add_listener.call_args.args[0]
     listener()
     assert sum(len(batch) for batch in batches) == len(initial)
@@ -462,7 +463,7 @@ def test_wireless_sensor_preserves_id_but_invalidates_old_master() -> None:
     sensor, deco_coordinator = _wireless_sensor_with_master()
     assert sensor.available is True
     old_id = sensor.unique_id
-    old_device = sensor.device_info["identifiers"]
+    old_device = device_identifiers(sensor.device_info)
 
     replacement = TpLinkDeco("02:00:00:00:62:02")
     deco_coordinator.data = TpLinkDecoData(
@@ -474,7 +475,7 @@ def test_wireless_sensor_preserves_id_but_invalidates_old_master() -> None:
     )
     assert sensor.available is False
     assert sensor.unique_id == old_id
-    assert sensor.device_info["identifiers"] == old_device
+    assert device_identifiers(sensor.device_info) == old_device
 
     deco_coordinator.data = TpLinkDecoData()
     assert sensor.available is False

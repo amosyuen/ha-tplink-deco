@@ -2,6 +2,7 @@
 
 from unittest.mock import MagicMock
 
+from device_info_helpers import device_identifiers
 import pytest
 
 from custom_components.tplink_deco.const import ATTR_BACKHAUL_BSSID_BAND2_4
@@ -78,7 +79,7 @@ def test_deco_tracker_exposes_backhaul_separately_from_ap_bssids(role: str) -> N
     assert attributes[ATTR_BACKHAUL_BSSID_BAND2_4] == BACKHAUL_2G
     assert attributes[ATTR_BACKHAUL_BSSID_BAND5] == BACKHAUL_5G
     assert tracker.mac_address == DECO_MAC
-    assert tracker.device_info["identifiers"] == {("tplink_deco", DECO_MAC)}
+    assert device_identifiers(tracker.device_info) == {("tplink_deco", DECO_MAC)}
 
 
 def test_missing_backhaul_fields_remain_none_on_tracker() -> None:

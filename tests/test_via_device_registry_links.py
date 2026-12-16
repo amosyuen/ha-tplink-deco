@@ -1,9 +1,23 @@
 """Regression tests for Deco master/satellite device registry links."""
 
+from dataclasses import dataclass
+from datetime import timedelta
+import logging
+from pathlib import Path
+from types import MappingProxyType
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
+from device_info_helpers import device_info_value
+from homeassistant.config_entries import ConfigEntries
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity import DeviceInfo
+from homeassistant.helpers.entity_platform import EntityPlatform
 import pytest
 
 from custom_components.tplink_deco import device as device_module
@@ -15,6 +29,7 @@ from custom_components.tplink_deco.const import DOMAIN
 from custom_components.tplink_deco.coordinator import TpLinkDeco
 from custom_components.tplink_deco.coordinator import TpLinkDecoClient
 from custom_components.tplink_deco.coordinator import TpLinkDecoData
+from custom_components.tplink_deco.coordinator import TplinkDecoUpdateCoordinator
 from custom_components.tplink_deco.device import create_device_info
 from custom_components.tplink_deco.device_tracker import TplinkDecoClientDeviceTracker
 from custom_components.tplink_deco.device_tracker import TplinkDecoDeviceTracker
@@ -31,10 +46,17 @@ CLIENT_MAC = "02:00:00:00:00:13"
 MASTER_DEVICE_ID = "registry-master"
 
 
-class _ModernDeviceInfo(dict):
-    """Simulate device information with via_device_id support."""
+@dataclass(kw_only=True, slots=True)
+class _ModernDeviceInfo:
+    """Simulate modern device information without any mapping compatibility."""
 
-    __annotations__ = {"identifiers": set, "via_device_id": str}
+    identifiers: set[tuple[str, str]]
+    name: str
+    manufacturer: str
+    model: str | None
+    sw_version: str | None
+    hw_version: str | None
+    via_device_id: str | None = None
 
 
 class _LegacyDeviceInfo(dict):
@@ -79,7 +101,9 @@ def _registry() -> MagicMock:
     ("info_class", "expected_field"),
     [(_ModernDeviceInfo, "via_device_id"), (_LegacyDeviceInfo, "via_device")],
 )
-def test_supported_parent_link(info_class: type[dict], expected_field: str) -> None:
+def test_supported_parent_link(
+    info_class: type[_ModernDeviceInfo] | type[_LegacyDeviceInfo], expected_field: str
+) -> None:
     """Use the modern registry ID or the supported legacy identifier."""
     master, satellite = _mesh()
     coordinator = _coordinator(master, satellite)
@@ -93,11 +117,11 @@ def test_supported_parent_link(info_class: type[dict], expected_field: str) -> N
     ):
         info = create_device_info(satellite, master, coordinator)
 
-    assert info["identifiers"] == {(DOMAIN, SATELLITE_MAC)}
-    assert info["name"] == f"{satellite.name} Deco"
+    assert device_identifiers(info) == {(DOMAIN, SATELLITE_MAC)}
+    assert device_info_value(info, "name") == f"{satellite.name} Deco"
     if expected_field == "via_device_id":
-        assert info["via_device_id"] == MASTER_DEVICE_ID
-        assert "via_device" not in info
+        assert device_info_value(info, "via_device_id") == MASTER_DEVICE_ID
+        assert not hasattr(info, "via_device")
         get_registry.assert_called_once_with(coordinator.hass)
         registry.async_get_or_create.assert_called_once_with(
             config_entry_id="mesh-entry",
@@ -109,14 +133,17 @@ def test_supported_parent_link(info_class: type[dict], expected_field: str) -> N
             hw_version=master.hw_version,
         )
     else:
-        assert info["via_device"] == (DOMAIN, MASTER_MAC)
+        assert device_info_value(info, "via_device") == (DOMAIN, MASTER_MAC)
         get_registry.assert_not_called()
 
 
-@pytest.mark.parametrize("missing", ["deco", "master", "coordinator"])
+@pytest.mark.parametrize("missing", ["deco", "master", "coordinator", "config_entry"])
 def test_missing_context_skips_parent_link(missing: str) -> None:
     """Avoid inventing parent links when required context is unavailable."""
     master, satellite = _mesh()
+    coordinator = _coordinator(master, satellite)
+    if missing == "config_entry":
+        coordinator.config_entry = None
     with (
         patch.object(device_module, "DeviceInfo", _ModernDeviceInfo),
         patch.object(device_module.device_registry, "async_get") as get_registry,
@@ -124,14 +151,14 @@ def test_missing_context_skips_parent_link(missing: str) -> None:
         info = create_device_info(
             None if missing == "deco" else satellite,
             None if missing == "master" else master,
-            None if missing == "coordinator" else _coordinator(master, satellite),
+            None if missing == "coordinator" else coordinator,
         )
 
     if missing == "deco":
         assert info is None
     else:
-        assert info["identifiers"] == {(DOMAIN, SATELLITE_MAC)}
-        assert "via_device_id" not in info
+        assert device_identifiers(info) == {(DOMAIN, SATELLITE_MAC)}
+        assert info.via_device_id is None
     get_registry.assert_not_called()
 
 
@@ -144,8 +171,8 @@ def test_master_never_links_to_itself() -> None:
     ):
         info = create_device_info(master, master, _coordinator(master, satellite))
 
-    assert info["identifiers"] == {(DOMAIN, MASTER_MAC)}
-    assert "via_device_id" not in info
+    assert device_identifiers(info) == {(DOMAIN, MASTER_MAC)}
+    assert info.via_device_id is None
     get_registry.assert_not_called()
 
 
@@ -168,8 +195,8 @@ def test_device_registry_scopes_identical_macs_to_config_entries() -> None:
             satellite, master, _coordinator(master, satellite, "second")
         )
 
-    assert first["via_device_id"] == "parent-one"
-    assert second["via_device_id"] == "parent-two"
+    assert device_info_value(first, "via_device_id") == "parent-one"
+    assert device_info_value(second, "via_device_id") == "parent-two"
     assert [
         call.kwargs["config_entry_id"]
         for call in registry.async_get_or_create.call_args_list
@@ -216,8 +243,8 @@ def test_satellite_entities_keep_unique_ids_and_parent_links() -> None:
         ]
         for entity in entities:
             info = entity.device_info
-            assert info["identifiers"] == {(DOMAIN, SATELLITE_MAC)}
-            assert info["via_device_id"] == MASTER_DEVICE_ID
+            assert device_identifiers(info) == {(DOMAIN, SATELLITE_MAC)}
+            assert device_info_value(info, "via_device_id") == MASTER_DEVICE_ID
 
     assert entities[0].mac_address == SATELLITE_MAC
     assert entities[1].mac_address == CLIENT_MAC
@@ -244,8 +271,8 @@ def test_polling_entities_stay_on_master_device() -> None:
         )
         for entity in (polling_switch, polling_select):
             info = entity.device_info
-            assert info["identifiers"] == {(DOMAIN, MASTER_MAC)}
-            assert "via_device_id" not in info
+            assert device_identifiers(info) == {(DOMAIN, MASTER_MAC)}
+            assert info.via_device_id is None
 
     assert polling_switch.unique_id == "tplink_deco_polling_mesh-entry"
     assert polling_select.unique_id == "mesh-entry_polling_interval"
@@ -261,10 +288,89 @@ def test_real_device_info_uses_supported_field() -> None:
     ) as get_registry:
         info = create_device_info(satellite, master, coordinator)
 
-    assert info["identifiers"] == {(DOMAIN, SATELLITE_MAC)}
+    assert device_identifiers(info) == {(DOMAIN, SATELLITE_MAC)}
     if "via_device_id" in DeviceInfo.__annotations__:
-        assert info["via_device_id"] == MASTER_DEVICE_ID
+        assert device_info_value(info, "via_device_id") == MASTER_DEVICE_ID
         get_registry.assert_called_once_with(coordinator.hass)
     else:
-        assert info["via_device"] == (DOMAIN, MASTER_MAC)
+        assert device_info_value(info, "via_device") == (DOMAIN, MASTER_MAC)
         get_registry.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_binary_sensors_register_with_real_satellite_device(tmp_path: Path) -> None:
+    """Register both reported failing entities through the real HA platform."""
+    hass = HomeAssistant(str(tmp_path))
+    entry = ConfigEntry(
+        data={},
+        discovery_keys=MappingProxyType({}),
+        domain=DOMAIN,
+        entry_id="mesh-entry",
+        minor_version=1,
+        options={},
+        source="user",
+        subentries_data=None,
+        title="Mesh",
+        unique_id=None,
+        version=7,
+    )
+    hass.config_entries = MagicMock(spec=ConfigEntries)
+    hass.config_entries.async_get_entry.return_value = entry
+    if hasattr(dr, "async_setup"):
+        dr.async_setup(hass)
+    await dr.async_load(hass)
+    await er.async_load(hass)
+    master, satellite = _mesh()
+    coordinator = TplinkDecoUpdateCoordinator(
+        hass,
+        MagicMock(),
+        entry,
+        data=TpLinkDecoData(master, {master.mac: master, satellite.mac: satellite}),
+    )
+    platform = EntityPlatform(
+        hass=hass,
+        logger=logging.getLogger(__name__),
+        domain=Platform.BINARY_SENSOR,
+        platform_name=DOMAIN,
+        platform=None,
+        scan_interval=timedelta(seconds=30),
+        entity_namespace=None,
+    )
+    platform.config_entry = entry
+    try:
+        # The legacy registry needs an existing master for via_device resolution.
+        await platform.async_add_entities(
+            [TplinkDecoOnlineBinarySensor(coordinator, MASTER_MAC)]
+        )
+        await platform.async_add_entities(
+            [
+                TplinkDecoInternetOnlineBinarySensor(coordinator, SATELLITE_MAC),
+                TplinkDecoOnlineBinarySensor(coordinator, SATELLITE_MAC),
+            ]
+        )
+        registry = dr.async_get(hass)
+        master_device = registry.async_get_device(identifiers={(DOMAIN, MASTER_MAC)})
+        satellite_device = registry.async_get_device(
+            identifiers={(DOMAIN, SATELLITE_MAC)}
+        )
+        assert master_device is not None
+        assert satellite_device is not None
+        assert master_device.via_device_id is None
+        assert satellite_device.via_device_id == master_device.id
+        assert entry.entry_id in satellite_device.config_entries
+        entities = er.async_get(hass)
+        for suffix in ("internet_online", "online"):
+            entity_id = entities.async_get_entity_id(
+                "binary_sensor", DOMAIN, f"{SATELLITE_MAC}_{suffix}"
+            )
+            assert entity_id is not None
+            registered = entities.async_get(entity_id)
+            assert registered is not None
+            assert registered.device_id == satellite_device.id
+            assert registered.config_entry_id == entry.entry_id
+            assert hass.states.get(entity_id) is not None
+    finally:
+        await platform.async_reset()
+        await entry._async_process_on_unload(hass)
+        await coordinator.async_shutdown()
+        await hass.async_stop()

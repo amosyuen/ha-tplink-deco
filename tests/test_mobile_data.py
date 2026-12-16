@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 from unittest.mock import patch
 
 import aiohttp
+from device_info_helpers import device_identifiers
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.helpers.update_coordinator import UpdateFailed
@@ -312,7 +313,7 @@ async def test_mobile_sensor_uses_existing_master_registry_and_stable_id() -> No
     assert sensor.name == "Mobiel dataverbruik"
     assert sensor.native_value == DATA_USAGE
     assert sensor.available
-    assert sensor.device_info["identifiers"] == {(DOMAIN, MASTER_A)}
+    assert device_identifiers(sensor.device_info) == {(DOMAIN, MASTER_A)}
 
     _change_master(coordinator, MASTER_B)
     assert sensor.native_value is None

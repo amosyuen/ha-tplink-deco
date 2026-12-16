@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.exceptions import HomeAssistantError
 import pytest
@@ -178,7 +179,7 @@ async def test_manual_button_is_entry_scoped_and_linked_to_master() -> None:
         if isinstance(entity, DecoRefreshStatusButton)
     )
     assert button.unique_id == "mesh-one_refresh_deco_status"
-    assert button.device_info["identifiers"] == {(DOMAIN, MASTER)}
+    assert device_identifiers(button.device_info) == {(DOMAIN, MASTER)}
     await button.async_press()
     coordinator.async_request_device_refresh.assert_awaited_once_with()
 

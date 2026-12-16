@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
 import pytest
 
 from custom_components.tplink_deco.const import COORDINATOR_CLIENTS_KEY
@@ -350,7 +351,7 @@ async def test_health_sensors_register_once_and_keep_existing_ids() -> None:
             f"{mac}_{key}" for key in expected_keys
         }
         assert all(
-            entity.device_info["identifiers"] == {(DOMAIN, mac)}
+            device_identifiers(entity.device_info) == {(DOMAIN, mac)}
             for entity in health_sensors
         )
         assert all(entity.available for entity in health_sensors)

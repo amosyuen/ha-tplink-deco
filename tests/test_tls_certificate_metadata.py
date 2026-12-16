@@ -11,6 +11,7 @@ from unittest.mock import MagicMock
 from unittest.mock import patch
 
 import aiohttp
+from device_info_helpers import device_identifiers
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -358,10 +359,10 @@ async def test_certificate_sensors_are_discovered_per_node() -> None:
     }
     assert by_id[f"{MASTER_MAC}_serial_number_hex"].native_value == "1234"
     assert by_id[f"{SATELLITE_MAC}_serial_number_hex"].native_value == "abcd"
-    assert by_id[f"{MASTER_MAC}_serial_number_hex"].device_info["identifiers"] == {
+    assert device_identifiers(by_id[f"{MASTER_MAC}_serial_number_hex"].device_info) == {
         (DOMAIN, MASTER_MAC)
     }
-    assert by_id[f"{SATELLITE_MAC}_serial_number_hex"].device_info["identifiers"] == {
+    assert device_identifiers(by_id[f"{SATELLITE_MAC}_serial_number_hex"].device_info) == {
         (DOMAIN, SATELLITE_MAC)
     }
     assert all(

@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
+from device_info_helpers import device_identifiers
 from homeassistant.helpers.update_coordinator import UpdateFailed
 import pytest
 
@@ -283,7 +284,7 @@ async def test_switch_discovery_is_owner_scoped_and_idempotent() -> None:
     assert switch.unique_id == f"{MASTER_MAC}_iot_wifi_switch"
     assert switch.is_on is True
     assert switch.available is True
-    assert switch.device_info["identifiers"] == {(DOMAIN, MASTER_MAC)}
+    assert device_identifiers(switch.device_info) == {(DOMAIN, MASTER_MAC)}
 
     callback = wireless.async_add_listener.call_args.args[0]
     callback()

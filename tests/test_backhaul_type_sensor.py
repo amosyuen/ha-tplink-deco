@@ -2,6 +2,7 @@
 
 from unittest.mock import MagicMock
 
+from device_info_helpers import device_identifiers
 import pytest
 
 from custom_components.tplink_deco.const import ATTR_CONNECTION_TYPE
@@ -83,7 +84,7 @@ def test_backhaul_type_preserves_all_bands_and_rejects_invalid_values(
     assert sensor.unique_id == f"{deco.mac}_connection_type"
     assert sensor.entity_description.key == "connection_type"
     assert sensor.entity_description.entity_registry_enabled_default is False
-    assert sensor.device_info["identifiers"] == {(DOMAIN, deco.mac)}
+    assert device_identifiers(sensor.device_info) == {(DOMAIN, deco.mac)}
 
 
 def test_backhaul_band_updates_keep_sensor_and_tracker_identity() -> None:
