@@ -274,7 +274,7 @@ async def test_reboot_all_follows_master_in_real_registry(ha: HomeAssistant) -> 
         original.name,
         "mesh_reboot_all",
     )
-    assert mesh.device_identifiers(buttons["mesh_reboot_all"].device_info) == {
+    assert device_identifiers(mesh.buttons["mesh_reboot_all"].device_info) == {
         (DOMAIN, SATELLITE)
     }
     assert not mesh.queued

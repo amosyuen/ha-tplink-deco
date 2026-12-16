@@ -11,12 +11,12 @@ from unittest.mock import MagicMock
 from unittest.mock import patch
 
 import aiohttp
-from device_info_helpers import device_identifiers
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.serialization import Encoding
 from cryptography.x509.oid import NameOID
+from device_info_helpers import device_identifiers
 import pytest
 
 from custom_components.tplink_deco.api import TplinkDecoApi

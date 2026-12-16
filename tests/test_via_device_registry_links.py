@@ -298,7 +298,9 @@ def test_real_device_info_uses_supported_field() -> None:
 
 
 @pytest.mark.asyncio
-async def test_binary_sensors_register_with_real_satellite_device(tmp_path: Path) -> None:
+async def test_binary_sensors_register_with_real_satellite_device(
+    tmp_path: Path,
+) -> None:
     """Register both reported failing entities through the real HA platform."""
     hass = HomeAssistant(str(tmp_path))
     entry = ConfigEntry(
