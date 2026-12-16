@@ -56,7 +56,14 @@ to actions such as `reboot_deco`. For service input validation, use
    Verify master and satellite identity, missing context, name fallbacks,
    per-config-entry registry lookup, actual entity `device_info` output,
    and unchanged unique IDs. Use deterministic fake registry IDs without
-   connecting to real Deco hardware.
+   connecting to real Deco hardware. The real registry regression in PR #89
+   initially failed on HA 2026.11 and 2026.12 because its assertions called
+   deprecated `async_get_device`, which raised `Frame helper not set up`.
+   Inspect the installed registry API and use
+   `async_get_device_by_identifier(identifier, config_entry_id)` when
+   supported; retain `async_get_device` only for older releases. Assert
+   actual registry ownership and parent IDs without suppressing deprecations
+   or mocking the real registry lookup.
 8. Search the **whole tests directory** for old field lookups and
    assumptions; update affected assertions to be version-aware while
    preserving the original behavior under test. Do not disable or delete

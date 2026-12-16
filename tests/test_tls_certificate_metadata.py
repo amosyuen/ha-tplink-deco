@@ -362,9 +362,9 @@ async def test_certificate_sensors_are_discovered_per_node() -> None:
     assert device_identifiers(by_id[f"{MASTER_MAC}_serial_number_hex"].device_info) == {
         (DOMAIN, MASTER_MAC)
     }
-    assert device_identifiers(by_id[f"{SATELLITE_MAC}_serial_number_hex"].device_info) == {
-        (DOMAIN, SATELLITE_MAC)
-    }
+    assert device_identifiers(
+        by_id[f"{SATELLITE_MAC}_serial_number_hex"].device_info
+    ) == {(DOMAIN, SATELLITE_MAC)}
     assert all(
         entity.entity_description.entity_registry_enabled_default is False
         for entity in entities

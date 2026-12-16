@@ -280,7 +280,7 @@ def test_polling_entities_stay_on_master_device() -> None:
 
 
 def test_real_device_info_uses_supported_field() -> None:
-    """Exercise the installed DeviceInfo API in both CI matrix entries."""
+    """Exercise the installed DeviceInfo API in all supported CI matrix entries."""
     master, satellite = _mesh()
     coordinator = _coordinator(master, satellite)
     with patch.object(
@@ -351,12 +351,23 @@ async def test_binary_sensors_register_with_real_satellite_device(
             ]
         )
         registry = dr.async_get(hass)
-        master_device = registry.async_get_device(identifiers={(DOMAIN, MASTER_MAC)})
-        satellite_device = registry.async_get_device(
-            identifiers={(DOMAIN, SATELLITE_MAC)}
-        )
+        if hasattr(registry, "async_get_device_by_identifier"):
+            master_device = registry.async_get_device_by_identifier(
+                (DOMAIN, MASTER_MAC), entry.entry_id
+            )
+            satellite_device = registry.async_get_device_by_identifier(
+                (DOMAIN, SATELLITE_MAC), entry.entry_id
+            )
+        else:
+            master_device = registry.async_get_device(
+                identifiers={(DOMAIN, MASTER_MAC)}
+            )
+            satellite_device = registry.async_get_device(
+                identifiers={(DOMAIN, SATELLITE_MAC)}
+            )
         assert master_device is not None
         assert satellite_device is not None
+        assert entry.entry_id in master_device.config_entries
         assert master_device.via_device_id is None
         assert satellite_device.via_device_id == master_device.id
         assert entry.entry_id in satellite_device.config_entries

@@ -153,9 +153,7 @@ def test_satellite_keeps_master_registry_link_when_name_is_missing() -> None:
 
     assert device_identifiers(device_info) == {("tplink_deco", "11:22:33:44:55:66")}
     if "via_device_id" in DeviceInfo.__annotations__:
-        assert (
-            device_info_value(device_info, "via_device_id") == "master-registry-id"
-        )
+        assert device_info_value(device_info, "via_device_id") == "master-registry-id"
         registry.async_get_or_create.assert_called_once()
     else:
         assert device_info_value(device_info, "via_device") == ("tplink_deco", MAC)
