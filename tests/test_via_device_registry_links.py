@@ -367,10 +367,13 @@ async def test_binary_sensors_register_with_real_satellite_device(
             )
         assert master_device is not None
         assert satellite_device is not None
-        assert entry.entry_id in master_device.config_entries
+        for device in (master_device, satellite_device):
+            if hasattr(device, "config_entry_id"):
+                assert device.config_entry_id == entry.entry_id
+            else:
+                assert entry.entry_id in device.config_entries
         assert master_device.via_device_id is None
         assert satellite_device.via_device_id == master_device.id
-        assert entry.entry_id in satellite_device.config_entries
         entities = er.async_get(hass)
         for suffix in ("internet_online", "online"):
             entity_id = entities.async_get_entity_id(

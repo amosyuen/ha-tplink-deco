@@ -61,8 +61,12 @@ to actions such as `reboot_deco`. For service input validation, use
    deprecated `async_get_device`, which raised `Frame helper not set up`.
    Inspect the installed registry API and use
    `async_get_device_by_identifier(identifier, config_entry_id)` when
-   supported; retain `async_get_device` only for older releases. Assert
-   actual registry ownership and parent IDs without suppressing deprecations
+   supported; retain `async_get_device` only for older releases. Check
+   ownership using `DeviceEntry.config_entry_id` where available, and
+   `config_entries` only on legacy HA. PR #89 also failed on modern HA
+   when a test read the deprecated ownership property after fixing the lookup.
+   Audit the complete assertion path against each supported registry API,
+   including ownership and parent IDs, without suppressing deprecations
    or mocking the real registry lookup.
 8. Search the **whole tests directory** for old field lookups and
    assumptions; update affected assertions to be version-aware while
