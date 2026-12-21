@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Yönetici web portalının kimlik bilgilerini kullanın. Kurulum ayrıntıları için belgelere bakın.",
+        "data": {
+          "host": "Sunucu adresi",
+          "username": "Kullanıcı adı",
+          "password": "Parola",
+          "scan_interval": "Güncellemeler arası süre (saniye)",
+          "device_list_interval": "Deco durum güncellemeleri arası süre (saniye; 0 başlangıç sonrası otomatik güncellemeyi kapatır)",
+          "consider_home": "Bir cihaz takipçisi artık görülmediğinde evde değil olarak işaretlenmeden önce beklenecek süre (saniye).",
+          "timeout_seconds": "Zaman aşımı (saniye)",
+          "timeout_error_retries": "Zaman aşımı hatası yeniden deneme sayısı",
+          "verify_ssl": "SSL sertifikasının geçerliliğini doğrula",
+          "link_client_devices": "İstemci takipçilerini MAC adresine göre cihazlara bağla",
+          "expose_wifi_ssids": "WiFi durum sensörlerinde WiFi ağ adlarını göster",
+          "client_prefix": "İstemci adı öneki",
+          "client_postfix": "İstemci adı soneki",
+          "deco_prefix": "Deco adı öneki",
+          "deco_postfix": "Deco adı soneki",
+          "syslog_enabled": "Deco sistem günlüğünü bir syslog sunucusuna ilet",
+          "syslog_host": "Syslog sunucu adresi",
+          "syslog_port": "Syslog sunucu portu",
+          "syslog_protocol": "Syslog protokolü",
+          "syslog_log_level": "İletilecek en düşük sistem günlüğü düzeyi",
+          "syslog_interval": "Syslog iletim aralığı (saniye)"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Giriş kimlik bilgilerinde sorun oluştu. Bu durum başka bir cihazdan oturum açılmasından kaynaklanabilir. Giriş gereksinimleri için belgelere bakın.",
+        "data": {
+          "username": "Kullanıcı adı",
+          "password": "Parola"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "Yeniden kimlik doğrulama başarılı"
+    },
+    "error": {
+      "invalid_auth": "Geçersiz kimlik doğrulama",
+      "invalid_host": "Sunucuya bağlanılamadı.",
+      "timeout_connect": "Bağlantı kurulurken zaman aşımı oluştu",
+      "unknown": "Beklenmeyen hata",
+      "syslog_host_required": "İletimi etkinleştirmek için bir syslog sunucu adresi girin.",
+      "invalid_device_list_interval": "Otomatik Deco durum güncellemelerini kapatmak için 0 veya en az 10 saniyelik bir aralık girin."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Yönetici web portalının kimlik bilgilerini kullanın. Kurulum ayrıntıları için belgelere bakın.",
+        "data": {
+          "host": "Sunucu adresi",
+          "username": "Kullanıcı adı",
+          "password": "Parola",
+          "scan_interval": "Güncellemeler arası süre (saniye)",
+          "device_list_interval": "Deco durum güncellemeleri arası süre (saniye; 0 başlangıç sonrası otomatik güncellemeyi kapatır)",
+          "consider_home": "Bir cihaz takipçisi artık görülmediğinde evde değil olarak işaretlenmeden önce beklenecek süre (saniye).",
+          "timeout_seconds": "Zaman aşımı (saniye)",
+          "timeout_error_retries": "Zaman aşımı hatası yeniden deneme sayısı",
+          "verify_ssl": "SSL sertifikasının geçerliliğini doğrula",
+          "link_client_devices": "İstemci takipçilerini MAC adresine göre cihazlara bağla",
+          "expose_wifi_ssids": "WiFi durum sensörlerinde WiFi ağ adlarını göster",
+          "client_prefix": "İstemci adı öneki",
+          "client_postfix": "İstemci adı soneki",
+          "deco_prefix": "Deco adı öneki",
+          "deco_postfix": "Deco adı soneki",
+          "syslog_enabled": "Deco sistem günlüğünü bir syslog sunucusuna ilet",
+          "syslog_host": "Syslog sunucu adresi",
+          "syslog_port": "Syslog sunucu portu",
+          "syslog_protocol": "Syslog protokolü",
+          "syslog_log_level": "İletilecek en düşük sistem günlüğü düzeyi",
+          "syslog_interval": "Syslog iletim aralığı (saniye)"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "Yeniden kimlik doğrulama başarılı"
+    },
+    "error": {
+      "invalid_auth": "Geçersiz kimlik doğrulama",
+      "invalid_host": "Sunucuya bağlanılamadı.",
+      "timeout_connect": "Bağlantı kurulurken zaman aşımı oluştu",
+      "unknown": "Beklenmeyen hata",
+      "syslog_host_required": "İletimi etkinleştirmek için bir syslog sunucu adresi girin.",
+      "invalid_device_list_interval": "Otomatik Deco durum güncellemelerini kapatmak için 0 veya en az 10 saniyelik bir aralık girin."
+    }
+  }
+}
