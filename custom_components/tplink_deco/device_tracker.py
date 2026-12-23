@@ -8,8 +8,6 @@ from homeassistant.components.device_tracker.const import ATTR_IP
 from homeassistant.components.device_tracker.const import ATTR_MAC
 from homeassistant.components.device_tracker.const import SourceType
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import ATTR_HW_VERSION
-from homeassistant.const import ATTR_SW_VERSION
 from homeassistant.core import HomeAssistant
 from homeassistant.core import callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
@@ -27,11 +25,13 @@ from .const import ATTR_DECO_MAC
 from .const import ATTR_DEVICE_MODEL
 from .const import ATTR_DEVICE_TYPE
 from .const import ATTR_DOWN_KILOBYTES_PER_S
+from .const import ATTR_HW_VERSION
 from .const import ATTR_INTERFACE
 from .const import ATTR_INTERNET_ONLINE
 from .const import ATTR_MASTER
 from .const import ATTR_SIGNAL_BAND2_4
 from .const import ATTR_SIGNAL_BAND5
+from .const import ATTR_SW_VERSION
 from .const import ATTR_UP_KILOBYTES_PER_S
 from .const import CONF_CLIENT_POSTFIX
 from .const import CONF_CLIENT_PREFIX
