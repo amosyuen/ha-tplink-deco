@@ -149,6 +149,7 @@ class TplinkDecoInternetOnlineBinarySensor(CoordinatorEntity, BinarySensorEntity
         return create_device_info(
             deco,
             self.coordinator.data.master_deco,
+            self.coordinator,
         )
 
 
@@ -188,6 +189,7 @@ class TplinkDecoOnlineBinarySensor(CoordinatorEntity, BinarySensorEntity):
         return create_device_info(
             deco,
             self.coordinator.data.master_deco,
+            self.coordinator,
         )
 
 
@@ -230,4 +232,6 @@ class TplinkDecoWirelessBinarySensor(CoordinatorEntity, BinarySensorEntity):
     @property
     def device_info(self) -> DeviceInfo:
         """Attach the sensor to the master Deco."""
-        return create_device_info(self._master_deco, self._master_deco)
+        return create_device_info(
+            self._master_deco, self._master_deco, self.coordinator
+        )
