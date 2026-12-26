@@ -51,18 +51,10 @@ from .coordinator import TpLinkDecoClient
 from .coordinator import TplinkDecoClientUpdateCoordinator
 from .coordinator import TplinkDecoUpdateCoordinator
 from .device import create_device_info
+from .device import generate_name
 
 _LOGGER: logging.Logger = logging.getLogger(__name__)
 ATTR_UI_DEVICE_NAME = "ui_device_name"
-
-
-def _generate_name(name: str, prefix: str, postfix: str):
-    parts = [name]
-    if prefix:
-        parts.insert(0, prefix)
-    if postfix:
-        parts.append(postfix)
-    return " ".join(parts)
 
 
 async def async_setup_entry(
@@ -328,7 +320,7 @@ class TplinkDecoDeviceTracker(CoordinatorEntity, RestoreEntity, ScannerEntity):
             self._attr_ip_address = self._deco.ip_address
             changed = True
         if self._deco.name is not None:
-            self._attr_name = _generate_name(
+            self._attr_name = generate_name(
                 self._deco.name, self._deco_prefix, self._deco_postfix
             )
             changed = True
@@ -482,7 +474,7 @@ class TplinkDecoClientDeviceTracker(CoordinatorEntity, RestoreEntity, ScannerEnt
             self._attr_ip_address = self._client.ip_address
             changed = True
         if self._client.name is not None:
-            self._attr_name = _generate_name(
+            self._attr_name = generate_name(
                 self._client.name, self._client_prefix, self._client_postfix
             )
             changed = True
