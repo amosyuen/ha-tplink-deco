@@ -44,7 +44,7 @@
       "timeout_connect": "Bağlantı kurulurken zaman aşımı oluştu",
       "unknown": "Beklenmeyen hata",
       "syslog_host_required": "İletimi etkinleştirmek için bir syslog sunucu adresi girin.",
-      "invalid_device_list_interval": "Otomatik Deco durum güncellemelerini kapatmak için 0 veya en az 10 saniyelik bir aralık girin."
+      "invalid_device_list_interval": "Otomatik Deco durum güncellemelerini kapatmak için 0 girin veya en az 10 saniyelik bir aralık seçin."
     }
   },
   "options": {
@@ -85,7 +85,7 @@
       "timeout_connect": "Bağlantı kurulurken zaman aşımı oluştu",
       "unknown": "Beklenmeyen hata",
       "syslog_host_required": "İletimi etkinleştirmek için bir syslog sunucu adresi girin.",
-      "invalid_device_list_interval": "Otomatik Deco durum güncellemelerini kapatmak için 0 veya en az 10 saniyelik bir aralık girin."
+      "invalid_device_list_interval": "Otomatik Deco durum güncellemelerini kapatmak için 0 girin veya en az 10 saniyelik bir aralık seçin."
     }
   }
 }
