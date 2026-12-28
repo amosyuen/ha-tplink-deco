@@ -3,47 +3,103 @@
     "step": {
       "user": {
         "title": "TP-Link Deco",
-        "description": "Use as credenciais para o portal da Web do administrador. Veja https://github.com/amosyuen/ha-tplink-deco#configuration-important-please-read",
+        "description": "Use as credenciais do portal Web de administração. Consulte a documentação para ver os detalhes da configuração.",
         "data": {
-          "host": "Host",
+          "host": "Anfitrião",
           "username": "Nome de utilizador",
-          "password": "Senha",
+          "password": "Palavra-passe",
+          "scan_interval": "Segundos entre atualizações",
+          "device_list_interval": "Segundos entre atualizações do estado do Deco (0 desativa as atualizações automáticas depois do arranque)",
           "interval_seconds": "Segundos entre atualizações",
-          "consider_home": "Segundos de espera até marcar um scan de dispositivo reconhecer como fora de casa depois de não ser visto."
+          "consider_home": "Segundos de espera até marcar um rastreador de dispositivo como fora de casa depois de deixar de ser visto.",
+          "timeout_seconds": "Tempo limite em segundos",
+          "timeout_error_retries": "Número de tentativas após erro de tempo limite",
+          "verify_ssl": "Verificar se o certificado SSL é válido",
+          "link_client_devices": "Associar os rastreadores de clientes aos dispositivos pelo endereço MAC",
+          "expose_wifi_ssids": "Mostrar os nomes das redes Wi-Fi nos sensores de estado do Wi-Fi",
+          "client_prefix": "Prefixo do nome do cliente",
+          "client_postfix": "Sufixo do nome do cliente",
+          "deco_prefix": "Prefixo do nome do Deco",
+          "deco_postfix": "Sufixo do nome do Deco",
+          "syslog_enabled": "Reencaminhar o registo do sistema do Deco para um servidor syslog",
+          "syslog_host": "Anfitrião do servidor syslog",
+          "syslog_port": "Porta do servidor syslog",
+          "syslog_protocol": "Protocolo syslog",
+          "syslog_log_level": "Nível mínimo do registo do sistema a reencaminhar",
+          "syslog_interval": "Intervalo de reencaminhamento do syslog em segundos"
         }
       },
       "reauth_confirm": {
+        "description": "Problema com as credenciais de início de sessão. Pode ser causado por iniciar sessão noutro dispositivo. Consulte a documentação para ver os requisitos de início de sessão.",
         "title": "TP-Link Deco",
         "data": {
           "username": "Nome de utilizador",
-          "password": "Senha"
+          "password": "Palavra-passe"
         }
       }
     },
+    "abort": {
+      "reauth_successful": "Nova autenticação bem-sucedida"
+    },
     "error": {
       "invalid_auth": "Autenticação inválida",
+      "invalid_host": "Não foi possível ligar ao anfitrião.",
       "timeout_connect": "Tempo limite estabelecendo ligação",
-      "unknown": "Erro inesperado"
+      "unknown": "Erro inesperado",
+      "syslog_host_required": "Introduza um anfitrião do servidor syslog para ativar o reencaminhamento.",
+      "invalid_device_list_interval": "Introduza 0 para desativar as atualizações automáticas do estado do Deco, ou um intervalo de pelo menos 10 segundos."
     }
   },
   "options": {
     "step": {
+      "init": {
+        "description": "Use as credenciais do portal Web de administração. Consulte a documentação para ver os detalhes da configuração.",
+        "data": {
+          "host": "Anfitrião",
+          "username": "Nome de utilizador",
+          "password": "Palavra-passe",
+          "scan_interval": "Segundos entre atualizações",
+          "device_list_interval": "Segundos entre atualizações do estado do Deco (0 desativa as atualizações automáticas depois do arranque)",
+          "consider_home": "Segundos de espera até marcar um rastreador de dispositivo como fora de casa depois de deixar de ser visto.",
+          "timeout_seconds": "Tempo limite em segundos",
+          "timeout_error_retries": "Número de tentativas após erro de tempo limite",
+          "verify_ssl": "Verificar se o certificado SSL é válido",
+          "link_client_devices": "Associar os rastreadores de clientes aos dispositivos pelo endereço MAC",
+          "expose_wifi_ssids": "Mostrar os nomes das redes Wi-Fi nos sensores de estado do Wi-Fi",
+          "client_prefix": "Prefixo do nome do cliente",
+          "client_postfix": "Sufixo do nome do cliente",
+          "deco_prefix": "Prefixo do nome do Deco",
+          "deco_postfix": "Sufixo do nome do Deco",
+          "syslog_enabled": "Reencaminhar o registo do sistema do Deco para um servidor syslog",
+          "syslog_host": "Anfitrião do servidor syslog",
+          "syslog_port": "Porta do servidor syslog",
+          "syslog_protocol": "Protocolo syslog",
+          "syslog_log_level": "Nível mínimo do registo do sistema a reencaminhar",
+          "syslog_interval": "Intervalo de reencaminhamento do syslog em segundos"
+        }
+      },
       "user": {
         "title": "TP-Link Deco",
-        "description": "Use as credenciais para o portal da Web do administrador. Veja https://github.com/amosyuen/ha-tplink-deco#configuration-important-please-read",
+        "description": "Use as credenciais do portal Web de administração. Consulte a documentação para ver os detalhes da configuração.",
         "data": {
-          "host": "Host",
+          "host": "Anfitrião",
           "username": "Nome de utilizador",
-          "password": "Senha",
+          "password": "Palavra-passe",
           "interval_seconds": "Segundos entre atualizações",
           "consider_home": "Segundos de espera até marcar um rastreador de dispositivo reconhecer como fora de casa depois de não ser visto."
         }
       }
     },
+    "abort": {
+      "reauth_successful": "Nova autenticação bem-sucedida"
+    },
     "error": {
       "invalid_auth": "Autenticação inválida",
+      "invalid_host": "Não foi possível ligar ao anfitrião.",
       "timeout_connect": "Tempo limite estabelecendo conexão",
-      "unknown": "Erro inesperado"
+      "unknown": "Erro inesperado",
+      "syslog_host_required": "Introduza um anfitrião do servidor syslog para ativar o reencaminhamento.",
+      "invalid_device_list_interval": "Introduza 0 para desativar as atualizações automáticas do estado do Deco, ou um intervalo de pelo menos 10 segundos."
     }
   }
 }
