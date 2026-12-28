@@ -16,20 +16,13 @@ def create_device_info(
     """Return device info."""
     if deco is None:
         return None
-    device_info = DeviceInfo(
-        identifiers={(DOMAIN, deco.mac)},
-        name=f"{deco.name} Deco",
-        manufacturer="TP-Link Deco",
-        model=deco.device_model,
-        sw_version=deco.sw_version,
-        hw_version=deco.hw_version,
-    )
+    via = {}
     if master_deco is not None and deco != master_deco:
         if not hasattr(device_registry, "async_get_device_id_by_identifier"):
             # Compatibility with Home Assistant versions before via_device_id.
-            device_info["via_device"] = (DOMAIN, master_deco.mac)
+            via["via_device"] = (DOMAIN, master_deco.mac)
         elif coordinator is not None:
-            master_device_id = (
+            via["via_device_id"] = (
                 device_registry.async_get(coordinator.hass)
                 .async_get_or_create(
                     config_entry_id=coordinator.config_entry.entry_id,
@@ -42,6 +35,15 @@ def create_device_info(
                 )
                 .id
             )
-            device_info["via_device_id"] = master_device_id
 
-    return device_info
+    # DeviceInfo is a dataclass in newer Home Assistant versions, where setting items
+    # on it is deprecated, so pass everything when creating it.
+    return DeviceInfo(
+        identifiers={(DOMAIN, deco.mac)},
+        name=f"{deco.name} Deco",
+        manufacturer="TP-Link Deco",
+        model=deco.device_model,
+        sw_version=deco.sw_version,
+        hw_version=deco.hw_version,
+        **via,
+    )
