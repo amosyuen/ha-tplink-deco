@@ -100,6 +100,19 @@ def deco_mac_from_identifiers(identifiers) -> str | None:
     )
 
 
+def _strip_name_affixes(name: str, prefix: str, postfix: str):
+    """Remove the configured prefix and postfix from a stored tracker name."""
+    if not isinstance(name, str):
+        return name
+    if prefix:
+        while name.startswith(f"{prefix} "):
+            name = name[len(prefix) + 1 :]
+    if postfix:
+        while name.endswith(f" {postfix}"):
+            name = name[: -len(postfix) - 1]
+    return name
+
+
 async def async_create_and_refresh_coordinators(
     hass: HomeAssistant,
     config_data: dict[str:Any],
@@ -193,6 +206,10 @@ async def async_create_config_data(hass: HomeAssistant, config_entry: ConfigEntr
         CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
     )
     update_interval = timedelta(seconds=scan_interval_seconds)
+    client_prefix = config_entry.data.get(CONF_CLIENT_PREFIX)
+    client_postfix = config_entry.data.get(CONF_CLIENT_POSTFIX)
+    deco_prefix = config_entry.data.get(CONF_DECO_PREFIX)
+    deco_postfix = config_entry.data.get(CONF_DECO_POSTFIX)
 
     # Load tracked entities from registry
     existing_entries = entity_registry.async_entries_for_config_entry(
@@ -218,11 +235,17 @@ async def async_create_config_data(hass: HomeAssistant, config_entry: ConfigEntr
         device_type = state.state.attributes.get(ATTR_DEVICE_TYPE)
         if device_type == DEVICE_TYPE_DECO:
             deco = TpLinkDeco(entry.unique_id)
-            deco.name = normalize_name(entry.original_name)
+            # The registry name already has the prefix and postfix, which the
+            # tracker adds again.
+            deco.name = normalize_name(
+                _strip_name_affixes(entry.original_name, deco_prefix, deco_postfix)
+            )
             deco_data.decos[entry.unique_id] = deco
         else:
             client = TpLinkDecoClient(entry.unique_id)
-            client.name = normalize_name(entry.original_name)
+            client.name = normalize_name(
+                _strip_name_affixes(entry.original_name, client_prefix, client_postfix)
+            )
             client_data[entry.unique_id] = client
 
     return await async_create_and_refresh_coordinators(
