@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Erabili administraziorako web-atariko kredentzialak. Kontsultatu dokumentazioa konfigurazioaren xehetasunak ezagutzeko.",
+        "data": {
+          "host": "Ostalaria",
+          "username": "Erabiltzaile-izena",
+          "password": "Pasahitza",
+          "scan_interval": "Eguneratzeen arteko segundoak",
+          "device_list_interval": "Deco gailuen egoera-eguneratzeen arteko segundoak (0 jarriz gero, abiarazi ondoren eguneratze automatikoak desgaitzen dira)",
+          "consider_home": "Gailu-jarraitzailea detektatzeari uzten zaionetik etxetik kanpokotzat markatu arte itxaron beharreko segundoak.",
+          "timeout_seconds": "Denbora-muga segundotan",
+          "timeout_error_retries": "Denbora-muga gainditzean egin beharreko saiakera gehigarrien kopurua",
+          "verify_ssl": "Egiaztatu SSL ziurtagiria baliozkoa dela",
+          "link_client_devices": "Lotu bezero-jarraitzaileak gailuei MAC helbidearen arabera",
+          "expose_wifi_ssids": "Erakutsi WiFi sareen izenak WiFiaren egoera-sentsoreetan",
+          "client_prefix": "Bezeroaren izenaren aurrizkia",
+          "client_postfix": "Bezeroaren izenaren atzizkia",
+          "deco_prefix": "Deco izenaren aurrizkia",
+          "deco_postfix": "Deco izenaren atzizkia",
+          "syslog_enabled": "Birbidali Deco sistemaren erregistroa syslog zerbitzari batera",
+          "syslog_host": "Syslog zerbitzariaren ostalaria",
+          "syslog_port": "Syslog zerbitzariaren ataka",
+          "syslog_protocol": "Syslog protokoloa",
+          "syslog_log_level": "Birbidaliko diren sistema-erregistroko mezuen gutxieneko maila",
+          "syslog_interval": "Syslog birbidalketaren tartea segundotan"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Arazo bat dago saioa hasteko kredentzialekin. Baliteke beste gailu batean saioa hasi izanaren ondorioa izatea. Kontsultatu dokumentazioa saioa hasteko baldintzak ezagutzeko.",
+        "data": {
+          "username": "Erabiltzaile-izena",
+          "password": "Pasahitza"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "Berrautentifikazioa behar bezala egin da"
+    },
+    "error": {
+      "invalid_auth": "Autentifikazio baliogabea",
+      "invalid_host": "Ezin da ostalarira konektatu.",
+      "timeout_connect": "Denbora-muga gainditu da konexioa ezartzean",
+      "unknown": "Ustekabeko errorea",
+      "syslog_host_required": "Sartu syslog zerbitzariaren ostalaria birbidalketa gaitzeko.",
+      "invalid_device_list_interval": "Sartu 0 Deco gailuen egoera automatikoki eguneratzea desgaitzeko, edo sartu gutxienez 10 segundoko tarte bat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Erabili administraziorako web-atariko kredentzialak. Kontsultatu dokumentazioa konfigurazioaren xehetasunak ezagutzeko.",
+        "data": {
+          "host": "Ostalaria",
+          "username": "Erabiltzaile-izena",
+          "password": "Pasahitza",
+          "scan_interval": "Eguneratzeen arteko segundoak",
+          "device_list_interval": "Deco gailuen egoera-eguneratzeen arteko segundoak (0 jarriz gero, abiarazi ondoren eguneratze automatikoak desgaitzen dira)",
+          "consider_home": "Gailu-jarraitzailea detektatzeari uzten zaionetik etxetik kanpokotzat markatu arte itxaron beharreko segundoak.",
+          "timeout_seconds": "Denbora-muga segundotan",
+          "timeout_error_retries": "Denbora-muga gainditzean egin beharreko saiakera gehigarrien kopurua",
+          "verify_ssl": "Egiaztatu SSL ziurtagiria baliozkoa dela",
+          "link_client_devices": "Lotu bezero-jarraitzaileak gailuei MAC helbidearen arabera",
+          "expose_wifi_ssids": "Erakutsi WiFi sareen izenak WiFiaren egoera-sentsoreetan",
+          "client_prefix": "Bezeroaren izenaren aurrizkia",
+          "client_postfix": "Bezeroaren izenaren atzizkia",
+          "deco_prefix": "Deco izenaren aurrizkia",
+          "deco_postfix": "Deco izenaren atzizkia",
+          "syslog_enabled": "Birbidali Deco sistemaren erregistroa syslog zerbitzari batera",
+          "syslog_host": "Syslog zerbitzariaren ostalaria",
+          "syslog_port": "Syslog zerbitzariaren ataka",
+          "syslog_protocol": "Syslog protokoloa",
+          "syslog_log_level": "Birbidaliko diren sistema-erregistroko mezuen gutxieneko maila",
+          "syslog_interval": "Syslog birbidalketaren tartea segundotan"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "Berrautentifikazioa behar bezala egin da"
+    },
+    "error": {
+      "invalid_auth": "Autentifikazio baliogabea",
+      "invalid_host": "Ezin da ostalarira konektatu.",
+      "timeout_connect": "Denbora-muga gainditu da konexioa ezartzean",
+      "unknown": "Ustekabeko errorea",
+      "syslog_host_required": "Sartu syslog zerbitzariaren ostalaria birbidalketa gaitzeko.",
+      "invalid_device_list_interval": "Sartu 0 Deco gailuen egoera automatikoki eguneratzea desgaitzeko, edo sartu gutxienez 10 segundoko tarte bat."
+    }
+  }
+}
