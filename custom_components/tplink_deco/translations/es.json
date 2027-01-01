@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Usa las credenciales del portal web de administración. Consulta la documentación para ver los detalles de la configuración.",
+        "data": {
+          "host": "Host",
+          "username": "Nombre de usuario",
+          "password": "Contraseña",
+          "scan_interval": "Segundos entre actualizaciones",
+          "device_list_interval": "Segundos entre actualizaciones del estado de los Deco (0 desactiva las actualizaciones automáticas tras el inicio)",
+          "consider_home": "Segundos de espera antes de marcar un rastreador de dispositivo como fuera de casa cuando deja de detectarse.",
+          "timeout_seconds": "Segundos de tiempo de espera",
+          "timeout_error_retries": "Número de reintentos por error de tiempo de espera",
+          "verify_ssl": "Verificar que el certificado SSL es válido",
+          "link_client_devices": "Vincular los rastreadores de clientes a dispositivos por dirección MAC",
+          "expose_wifi_ssids": "Mostrar los nombres de las redes WiFi en los sensores de estado del WiFi",
+          "client_prefix": "Prefijo del nombre de cliente",
+          "client_postfix": "Sufijo del nombre de cliente",
+          "deco_prefix": "Prefijo del nombre del Deco",
+          "deco_postfix": "Sufijo del nombre del Deco",
+          "syslog_enabled": "Reenviar el registro del sistema del Deco a un servidor syslog",
+          "syslog_host": "Host del servidor syslog",
+          "syslog_port": "Puerto del servidor syslog",
+          "syslog_protocol": "Protocolo de syslog",
+          "syslog_log_level": "Nivel mínimo de los mensajes del registro del sistema que se reenviarán",
+          "syslog_interval": "Intervalo de reenvío de syslog en segundos"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Problema con las credenciales de inicio de sesión. Puede deberse a haber iniciado sesión en otro dispositivo. Consulta la documentación para conocer los requisitos de inicio de sesión.",
+        "data": {
+          "username": "Nombre de usuario",
+          "password": "Contraseña"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "Reautenticación correcta"
+    },
+    "error": {
+      "invalid_auth": "Autenticación no válida",
+      "invalid_host": "No se puede conectar con el host.",
+      "timeout_connect": "Tiempo de espera agotado al establecer la conexión",
+      "unknown": "Error inesperado",
+      "syslog_host_required": "Introduce el host del servidor syslog para activar el reenvío.",
+      "invalid_device_list_interval": "Introduce 0 para desactivar las actualizaciones automáticas del estado de los Deco o introduce un intervalo de al menos 10 segundos."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Usa las credenciales del portal web de administración. Consulta la documentación para ver los detalles de la configuración.",
+        "data": {
+          "host": "Host",
+          "username": "Nombre de usuario",
+          "password": "Contraseña",
+          "scan_interval": "Segundos entre actualizaciones",
+          "device_list_interval": "Segundos entre actualizaciones del estado de los Deco (0 desactiva las actualizaciones automáticas tras el inicio)",
+          "consider_home": "Segundos de espera antes de marcar un rastreador de dispositivo como fuera de casa cuando deja de detectarse.",
+          "timeout_seconds": "Segundos de tiempo de espera",
+          "timeout_error_retries": "Número de reintentos por error de tiempo de espera",
+          "verify_ssl": "Verificar que el certificado SSL es válido",
+          "link_client_devices": "Vincular los rastreadores de clientes a dispositivos por dirección MAC",
+          "expose_wifi_ssids": "Mostrar los nombres de las redes WiFi en los sensores de estado del WiFi",
+          "client_prefix": "Prefijo del nombre de cliente",
+          "client_postfix": "Sufijo del nombre de cliente",
+          "deco_prefix": "Prefijo del nombre del Deco",
+          "deco_postfix": "Sufijo del nombre del Deco",
+          "syslog_enabled": "Reenviar el registro del sistema del Deco a un servidor syslog",
+          "syslog_host": "Host del servidor syslog",
+          "syslog_port": "Puerto del servidor syslog",
+          "syslog_protocol": "Protocolo de syslog",
+          "syslog_log_level": "Nivel mínimo de los mensajes del registro del sistema que se reenviarán",
+          "syslog_interval": "Intervalo de reenvío de syslog en segundos"
+        }
+      }
+    },
+    "abort": {
+      "reauth_successful": "Reautenticación correcta"
+    },
+    "error": {
+      "invalid_auth": "Autenticación no válida",
+      "invalid_host": "No se puede conectar con el host.",
+      "timeout_connect": "Tiempo de espera agotado al establecer la conexión",
+      "unknown": "Error inesperado",
+      "syslog_host_required": "Introduce el host del servidor syslog para activar el reenvío.",
+      "invalid_device_list_interval": "Introduce 0 para desactivar las actualizaciones automáticas del estado de los Deco o introduce un intervalo de al menos 10 segundos."
+    }
+  }
+}
